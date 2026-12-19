@@ -12,6 +12,8 @@ defmodule Reporter.Strip do
   and a false negative would leak a name.
   """
 
+  # A full address with a scheme: its path or query may hold a token.
+  @url ~r{\b[a-zA-Z][a-zA-Z0-9+.\-]*://\S+}
   @ipv4 ~r/\b(?:\d{1,3}\.){3}\d{1,3}\b/
   # Full form (eight groups), or a compressed form with "::". Plain times
   # such as 10:00:00 are not matched: they have no "::" and too few groups.
@@ -25,6 +27,7 @@ defmodule Reporter.Strip do
   @spec clean(String.t()) :: String.t()
   def clean(text) when is_binary(text) do
     text
+    |> then(&Regex.replace(@url, &1, "<url>"))
     |> then(&Regex.replace(@secret_pair, &1, "\\1=<removed>"))
     |> then(&Regex.replace(@ipv6, &1, "<address>"))
     |> then(&Regex.replace(@ipv4, &1, "<address>"))

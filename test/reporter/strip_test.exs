@@ -20,6 +20,13 @@ defmodule Reporter.StripTest do
     assert Strip.clean("value 9f3ac1d0e8b7a6c5d4e3f2a1b0c9d8e7") == "value <removed>"
   end
 
+  test "removes full URLs, with their paths and query strings" do
+    assert Strip.clean("posted to https://hooks.example.com/services/T0/B0/abc?token=xyz now") ==
+             "posted to <url> now"
+
+    assert Strip.clean("see http://10.0.0.5:8080/api") == "see <url>"
+  end
+
   test "keeps versions and plain words" do
     assert Strip.clean("kubernetes 1.37 with heals 0.1.6, rollback verified") ==
              "kubernetes 1.37 with heals 0.1.6, rollback verified"
