@@ -1,5 +1,7 @@
 # heals-reporter
 
+Copyright 2026 milsiz LLC. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
 Reporting for a heals install: what the healer sees and decides goes to
 sinks, each on or off, each at its own detail level. Reporting is additive;
 it never changes what heals decides.
