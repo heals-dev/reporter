@@ -10,10 +10,20 @@ defmodule Reporter.Application do
 
   @impl true
   def start(_type, _args) do
-    children = [
-      # Starts a worker by calling: Reporter.Worker.start_link(arg)
-      # {Reporter.Worker, arg}
-    ]
+    # The library starts nothing by itself. The container sets REPORTER_SERVICE=1
+    # to run the service: settings are read from the environment and checked here.
+    children =
+      if System.get_env("REPORTER_SERVICE") == "1" do
+        case Reporter.Service.settings(System.get_env()) do
+          {:ok, settings} ->
+            [{Reporter.Service, settings}, {Reporter.HTTP, settings}]
+
+          {:error, reason} ->
+            raise "reporter settings are invalid: #{inspect(reason)}"
+        end
+      else
+        []
+      end
 
     # See https://hexdocs.pm/elixir/Supervisor.html
     # for other strategies and supported options
