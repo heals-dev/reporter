@@ -1,3 +1,6 @@
+# Copyright 2026 milsiz LLC
+# SPDX-License-Identifier: Apache-2.0
+
 defmodule Reporter.Strip do
   @moduledoc """
   The fixed strip step: what must never leave an install, whatever the sink

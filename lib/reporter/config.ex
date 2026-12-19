@@ -1,3 +1,6 @@
+# Copyright 2026 milsiz LLC
+# SPDX-License-Identifier: Apache-2.0
+
 defmodule Reporter.Config do
   @moduledoc """
   Which sinks are on, and at what detail level. Reporting is off unless a sink

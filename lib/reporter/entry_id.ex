@@ -1,3 +1,6 @@
+# Copyright 2026 milsiz LLC
+# SPDX-License-Identifier: Apache-2.0
+
 defmodule Reporter.EntryId do
   @moduledoc """
   A stable identifier for a record: the same record always gets the same id,

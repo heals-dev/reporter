@@ -1,3 +1,6 @@
+# Copyright 2026 milsiz LLC
+# SPDX-License-Identifier: Apache-2.0
+
 defmodule Reporter do
   @moduledoc """
   Reporting for a heals install. Records go to the enabled sinks, each at its

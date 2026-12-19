@@ -1,3 +1,6 @@
+# Copyright 2026 milsiz LLC
+# SPDX-License-Identifier: Apache-2.0
+
 defmodule Reporter.Record do
   @moduledoc """
   One thing a heals install saw or decided, as a sink receives it.

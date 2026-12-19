@@ -1,3 +1,6 @@
+# Copyright 2026 milsiz LLC
+# SPDX-License-Identifier: Apache-2.0
+
 defmodule Reporter.Sink.Metrics do
   @moduledoc """
   An internal sink: counts records by kind and detail level, and writes them in

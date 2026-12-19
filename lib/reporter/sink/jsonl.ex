@@ -1,3 +1,6 @@
+# Copyright 2026 milsiz LLC
+# SPDX-License-Identifier: Apache-2.0
+
 defmodule Reporter.Sink.JSONL do
   @moduledoc """
   Writes each record as one JSON object per line, appended to a file. It is an

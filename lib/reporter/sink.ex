@@ -1,3 +1,6 @@
+# Copyright 2026 milsiz LLC
+# SPDX-License-Identifier: Apache-2.0
+
 defmodule Reporter.Sink do
   @moduledoc """
   A sink: one kind of output. Every sink is switched on or off and given a

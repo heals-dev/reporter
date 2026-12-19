@@ -1,3 +1,6 @@
+# Copyright 2026 milsiz LLC
+# SPDX-License-Identifier: Apache-2.0
+
 defmodule Reporter.StripTest do
   use ExUnit.Case, async: true
   alias Reporter.Strip

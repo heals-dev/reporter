@@ -1,3 +1,6 @@
+# Copyright 2026 milsiz LLC
+# SPDX-License-Identifier: Apache-2.0
+
 defmodule Reporter.Sink.OSV do
   @moduledoc """
   Writes one entry file per record, in the shape of an OSV record (the format

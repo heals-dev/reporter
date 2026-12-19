@@ -1,3 +1,6 @@
+# Copyright 2026 milsiz LLC
+# SPDX-License-Identifier: Apache-2.0
+
 defmodule Reporter.Sink.Webhook do
   @moduledoc """
   Sends each record as a JSON POST to a URL the team chooses: a receiver of

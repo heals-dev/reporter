@@ -1,3 +1,6 @@
+# Copyright 2026 milsiz LLC
+# SPDX-License-Identifier: Apache-2.0
+
 defmodule Reporter.Sink.RSS do
   @moduledoc """
   Writes an RSS 2.0 feed of the most recent records, rewritten in full each
