@@ -32,4 +32,21 @@ defmodule Reporter.Record do
           postmortem: String.t() | nil,
           detail: String.t() | nil
         }
+
+  @doc "The record as a map of JSON-ready values, without empty fields."
+  @spec to_map(t()) :: map()
+  def to_map(%__MODULE__{} = r) do
+    %{
+      kind: r.kind,
+      at: DateTime.to_iso8601(r.at),
+      stack: r.stack,
+      signal: r.signal,
+      remedy: r.remedy,
+      verdict: r.verdict,
+      recipe: r.recipe,
+      postmortem: r.postmortem,
+      detail: r.detail
+    }
+    |> Map.reject(fn {_k, v} -> is_nil(v) end)
+  end
 end

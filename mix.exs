@@ -3,6 +3,8 @@ defmodule Reporter.MixProject do
 
   def project do
     [
+      licenses: ["Apache-2.0"],
+      source_url: "https://github.com/heals-dev/reporter",
       app: :reporter,
       version: "0.1.0",
       elixir: "~> 1.20",
@@ -14,7 +16,7 @@ defmodule Reporter.MixProject do
   # Run "mix help compile.app" to learn about applications.
   def application do
     [
-      extra_applications: [:logger],
+      extra_applications: [:logger, :inets, :ssl],
       mod: {Reporter.Application, []}
     ]
   end

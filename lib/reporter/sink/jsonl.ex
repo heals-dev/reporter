@@ -22,26 +22,11 @@ defmodule Reporter.Sink.JSONL do
 
   @impl true
   def write(%Record{} = record, %{path: path} = state) do
-    line = record |> to_map() |> JSON.encode!()
+    line = record |> Record.to_map() |> JSON.encode!()
 
     case File.write(path, line <> "\n", [:append]) do
       :ok -> {:ok, state}
       {:error, reason} -> {:error, reason}
     end
-  end
-
-  defp to_map(%Record{} = r) do
-    %{
-      kind: r.kind,
-      at: DateTime.to_iso8601(r.at),
-      stack: r.stack,
-      signal: r.signal,
-      remedy: r.remedy,
-      verdict: r.verdict,
-      recipe: r.recipe,
-      postmortem: r.postmortem,
-      detail: r.detail
-    }
-    |> Map.reject(fn {_k, v} -> is_nil(v) end)
   end
 end
